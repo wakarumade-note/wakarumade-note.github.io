@@ -5,83 +5,259 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>ドリルブック（がんばりマップ） — わかるまで勉強ノート</title>
 <style>
-  body{font-family:sans-serif;max-width:680px;margin:0 auto;padding:16px;color:#222;background:#f7fafa}
-  h1{font-size:21px;color:#1e6e78;margin:4px 0}
-  h2.sec{font-size:17px;color:#1e6e78;margin:22px 0 8px}
-  .sub{color:#666;font-size:13px;margin:0 0 12px}
-  .note{background:#e6f2f3;border-radius:10px;padding:12px;font-size:14px;line-height:1.7}
-  .total{background:#fff;border:2px solid #f0c93e;border-radius:12px;padding:14px;margin:14px 0}
-  .total .big{font-size:19px;font-weight:bold;color:#8a6d00}
-  .bar{height:16px;background:#eee;border-radius:999px;overflow:hidden;margin-top:8px}
-  .bar>div{height:100%;background:#7fc96b;width:0%}
+  *{box-sizing:border-box}
+  body{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;max-width:680px;margin:0 auto;padding:16px;color:#263238;background:linear-gradient(180deg,#d8f3ff 0%,#fdfdf5 340px) #fdfdf5;-webkit-text-size-adjust:100%}
+  h1{font-size:23px;color:#1b7a43;margin:4px 0}
+  h2.sec{font-size:18px;color:#e65100;margin:22px 0 8px}
+  .sub{color:#546e7a;font-size:14px;margin:0 0 12px}
+  .note{background:#fff;border:3px solid #a5d6a7;border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.7;box-shadow:0 2px 0 rgba(46,125,50,.15)}
+  .total{background:#fff8e1;border:3px solid #ffd54f;border-radius:22px;padding:14px;margin:14px 0;box-shadow:0 4px 0 rgba(255,167,38,.35)}
+  .total .big{font-size:19px;font-weight:bold;color:#e65100}
+  .bar{height:18px;background:#ffe0b2;border-radius:999px;overflow:hidden;margin-top:8px}
+  .bar>div{height:100%;background:linear-gradient(90deg,#66bb6a,#43a047);width:0%}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
-  .cell{border-radius:12px;padding:10px 8px;min-height:86px;background:#fff;border:2px solid #d8e6e6;cursor:pointer;display:flex;flex-direction:column;gap:4px}
-  .cell .no{font-size:12px;color:#1e6e78;font-weight:bold}
+  .cell{border-radius:18px;padding:10px 8px;min-height:86px;background:#fff;border:3px solid #cfd8dc;cursor:pointer;display:flex;flex-direction:column;gap:4px;box-shadow:0 2px 0 rgba(38,50,56,.08);position:relative}
+  .cell .no{font-size:12px;color:#2e7d32;font-weight:bold}
   .cell .nm{font-size:14px;line-height:1.35;font-weight:bold}
-  .cell .st{font-size:12px;color:#666;margin-top:auto}
+  .cell .st{font-size:12px;color:#78909c;margin-top:auto}
   .cell.soon{opacity:.55;cursor:default}
-  .cell.doing{border-color:#f0c93e;background:#fffbe8}
-  .cell.done{border-color:#7fc96b;background:#eef9e8}
-  .cell a.yt{font-size:12px;color:#c23c28;text-decoration:none;font-weight:bold}
-  .cell .score{font-size:13px;color:#8a6d00;font-weight:bold}
-  .q{background:#fff;border-radius:12px;padding:14px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-  .q h3{font-size:17px;margin:0 0 4px}
-  .tag{display:inline-block;font-size:12px;background:#e6f2f3;color:#1e6e78;border-radius:999px;padding:2px 8px;margin-bottom:6px}
-  .prob{font-size:26px;margin:8px 0 4px}
+  .cell.doing{border-color:#ffb300;background:#fffde7}
+  .cell.done{border-color:#66bb6a;background:#f1f8e9}
+  .cell.done::after{content:"★";position:absolute;top:4px;right:8px;color:#ffb300;font-size:17px}
+  .cell a.yt{font-size:12px;color:#e53935;text-decoration:none;font-weight:bold}
+  .cell .score{font-size:13px;color:#e65100;font-weight:bold}
+  .q{background:#fff;border-radius:22px;padding:16px 14px;margin:18px 0;box-shadow:0 4px 14px rgba(38,50,56,.12);border-top:8px solid #66bb6a;position:relative;overflow:hidden}
+  .q.answered-ok{border-top-color:#ffb300;background:#fffef7}
+  .q h3{display:inline-block;font-size:18px;margin:0 0 0 8px;color:#37474f}
+  .tag{display:inline-block;font-size:13px;background:#66bb6a;color:#fff;font-weight:bold;border-radius:999px;padding:3px 12px;margin-bottom:6px}
+  .prob{font-size:26px;font-weight:bold;margin:10px 0 6px;line-height:1.5}
   .frac{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
   .frac>span{display:block;line-height:1.15;padding:0 4px}
-  .frac>span:first-child{border-bottom:2px solid #222}
-  canvas{width:100%;height:130px;border:2px dashed #9fc6ca;border-radius:10px;background:#fffdf5;touch-action:none;display:block;margin-top:8px}
-  .hint{font-size:12px;color:#888;margin:4px 0 0}
+  .frac>span:first-child{border-bottom:3px solid #263238}
+  canvas{width:100%;height:130px;border:2px dashed #a5d6a7;border-radius:14px;background:#f7fbf3;touch-action:none;display:block;margin-top:8px}
+  .hint{font-size:12px;color:#78909c;margin:4px 0 0}
   .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
-  button{font-size:14px;padding:8px 12px;border-radius:999px;border:1px solid #1e6e78;background:#fff;color:#1e6e78;cursor:pointer}
-  button.primary{background:#1e6e78;color:#fff}
+  button{font-family:inherit;font-size:14px;font-weight:bold;padding:9px 14px;border-radius:999px;border:2px solid #b0bec5;background:#eceff1;color:#37474f;cursor:pointer}
+  button.primary{background:#ffb300;color:#4e2600;border:none;box-shadow:0 3px 0 #ff6f00}
   button.big{font-size:16px;padding:12px 20px}
-  .ans{display:none;background:#fff4ec;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px;line-height:1.9}
-  .ans b{color:#c23c28}
-  .arow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;background:#f2f8f8;border-radius:10px;padding:10px}
-  .arow .lbl{font-size:14px;font-weight:bold}
+  .ans{display:none;background:#f1f8e9;border:2px solid #aed581;border-radius:14px;padding:10px 12px;margin-top:10px;font-size:15px;line-height:1.9}
+  .ans b{color:#c62828}
+  .arow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;background:#f7fbf3;border-radius:14px;padding:10px}
+  .arow .lbl{font-size:14px;font-weight:bold;color:#2e7d32}
   .afrac{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle}
-  .afrac input{width:54px;font-size:18px;text-align:center;padding:4px 2px;border:1px solid #9fc6ca;border-radius:6px}
-  .afrac .n{border-bottom:none;border-radius:6px 6px 0 0}
-  .afrac .bar2{height:2px;background:#222}
-  .afrac .d{border-top:none;border-radius:0 0 6px 6px}
-  .winput{width:54px;font-size:18px;text-align:center;padding:8px 2px;border:1px solid #9fc6ca;border-radius:6px}
-  .mark{font-size:26px;font-weight:bold;min-width:34px;text-align:center}
+  .afrac input{width:54px;font-size:18px;text-align:center;padding:4px 2px;border:3px solid #90caf9;border-radius:6px;font-family:inherit}
+  .afrac .n{border-bottom:none;border-radius:10px 10px 0 0}
+  .afrac .bar2{height:3px;background:#263238}
+  .afrac .d{border-top:none;border-radius:0 0 10px 10px}
+  .winput{width:54px;font-size:18px;text-align:center;padding:8px 2px;border:3px solid #90caf9;border-radius:12px;font-family:inherit}
+  .mark{font-size:30px;font-weight:bold;min-width:38px;text-align:center}
   .choices{display:flex;flex-wrap:wrap;gap:8px}
-  button.choice{border-radius:10px;padding:10px 14px;font-size:16px;color:#222;border-color:#9fc6ca;background:#fff}
-  button.choice.sel{background:#1e6e78;color:#fff;border-color:#1e6e78;font-weight:bold}
-  .mark.ok{color:#1e9e57}
-  .mark.think{color:#1e9e57;font-size:16px;min-width:64px}
-  .mark.ng{color:#c23c28}
-  .fnote{font-size:13px;color:#1e6e78;margin:6px 0 0}
-  .warn{font-size:13px;color:#c23c28;margin:6px 0 0}
-  .rec{background:#fff;border:2px solid #f0c93e;border-radius:12px;padding:14px;margin:14px 0}
-  .rec h2{font-size:17px;margin:0 0 8px;color:#8a6d00}
-  .stars{font-size:24px;color:#f0b400;letter-spacing:2px}
-  .stars .off{color:#ddd}
+  button.choice{border-radius:12px;padding:10px 14px;font-size:16px;color:#263238;border:3px solid #90caf9;background:#fff}
+  button.choice.sel{background:#42a5f5;color:#fff;border-color:#1565c0;font-weight:bold}
+  .mark.ok{color:#2e9e57}
+  .mark.think{color:#2e9e57;font-size:16px;min-width:64px}
+  .mark.ng{color:#e53935}
+  .fnote{font-size:13px;color:#37474f;margin:6px 0 0}
+  .warn{font-size:13px;color:#c62828;font-weight:bold;margin:6px 0 0}
+  .rec{background:#fff;border:3px solid #90caf9;border-radius:22px;padding:14px;margin:14px 0;box-shadow:0 4px 0 rgba(21,101,192,.2)}
+  .rec h2{font-size:17px;margin:0 0 8px;color:#1565c0}
+  .stars{font-size:24px;color:#ffb300;letter-spacing:2px}
+  .stars .off{color:#e0e0e0}
   .attempt{font-size:15px;line-height:1.9}
-  .best{display:inline-block;background:#fff3bf;border-radius:999px;padding:2px 10px;font-size:13px;margin-left:6px}
+  .best{display:inline-block;background:#ffb300;color:#4e2600;font-weight:bold;border-radius:999px;padding:2px 10px;font-size:13px;margin-left:6px}
   .progress{font-size:15px;margin:10px 0 0}
-  footer{font-size:13px;color:#666;line-height:1.7;margin:18px 0}
-  a{color:#1e6e78}
-  .pq{background:#fff;border-radius:12px;padding:14px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  footer{font-size:13px;color:#90a4ae;line-height:1.7;margin:18px 0}
+  a{color:#1565c0}
+  .pq{background:#fff;border-radius:16px;padding:14px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
   .pq h3{font-size:17px;margin:0 0 4px}
-  .calcspace{height:120px;border:2px dashed #9fc6ca;border-radius:10px;background:#fffdf5;margin-top:8px}
+  .calcspace{height:120px;border:2px dashed #a5d6a7;border-radius:14px;background:#f7fbf3;margin-top:8px}
   .pansitem{margin:10px 0;line-height:1.9;font-size:15px;background:#fff;border-radius:10px;padding:10px 12px}
+  /* ===== 応援キャラ ===== */
+  .mascot-row{display:flex;align-items:flex-end;gap:10px;margin:16px 0 4px}
+  .mascot{flex:0 0 auto;width:118px;height:118px}
+  .bubble{position:relative;flex:1;background:#fff;border:3px solid #66bb6a;border-radius:18px;padding:12px 14px;font-size:19px;font-weight:bold;color:#2e7d32;min-height:64px;display:flex;align-items:center;box-shadow:0 3px 0 rgba(46,125,50,.25)}
+  .bubble::before{content:"";position:absolute;left:-14px;bottom:22px;border:7px solid transparent;border-right:12px solid #66bb6a}
+  .bubble::after{content:"";position:absolute;left:-7px;bottom:24px;border:5px solid transparent;border-right:9px solid #fff}
+  .face-happy,.face-cheer{display:none}
+  .mascot.happy .face-normal{display:none}
+  .mascot.happy .face-happy{display:block}
+  .mascot.cheer .face-normal{display:none}
+  .mascot.cheer .face-cheer{display:block}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .mascot.jump{animation:bob .45s ease 2}
+  /* ===== コントロール（夜モード・音） ===== */
+  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+  .night-btn{background:#37474f;color:#fff;font-size:15px;padding:11px 18px;box-shadow:0 3px 0 #1c262c;border:none}
+  .night-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #1c262c}
+  .night-btn.on{background:#c9a93f;color:#2a2113;box-shadow:0 3px 0 #8a6d1f}
+  .night-btn.on:active{box-shadow:0 1px 0 #8a6d1f}
+  .sound-btn{background:#42a5f5;color:#fff;font-size:15px;padding:11px 18px;box-shadow:0 3px 0 #1565c0;border:none}
+  .sound-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #1565c0}
+  .sound-btn.on{background:#ab47bc;box-shadow:0 3px 0 #6a1b9a}
+  .sound-btn.on:active{box-shadow:0 1px 0 #6a1b9a}
+  /* ===== スタンプと紙吹雪 ===== */
+  .stamp{position:absolute;top:52px;right:14px;width:118px;height:118px;border:5px solid #ef5350;border-radius:50%;color:#ef5350;display:none;align-items:center;justify-content:center;text-align:center;font-weight:bold;font-size:19px;line-height:1.25;transform:rotate(-12deg);background:rgba(255,255,255,.82);pointer-events:none;z-index:3}
+  .stamp::before{content:"";position:absolute;inset:6px;border:2px solid #ef5350;border-radius:50%}
+  .stamp.show{display:flex;animation:stamp-in .35s cubic-bezier(.2,2.2,.4,1)}
+  @keyframes stamp-in{0%{transform:rotate(-12deg) scale(2.2);opacity:0}100%{transform:rotate(-12deg) scale(1);opacity:1}}
+  .confetti-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+  .confetti{position:absolute;top:-14px;width:10px;height:14px;border-radius:2px;animation:cfall linear forwards}
+  @keyframes cfall{to{transform:translateY(560px) rotate(620deg);opacity:.15}}
+  #big-confetti{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:50}
+  /* ===== 計算スペースを広げる ===== */
+  .expand-btn{background:#42a5f5;color:#fff;border:2px solid #1565c0;box-shadow:0 3px 0 #1565c0}
+  .expand-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #1565c0}
+  #expand-overlay{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;background:linear-gradient(180deg,#d8f3ff 0%,#fdfdf5 340px) #fdfdf5;padding:14px 12px}
+  #expand-overlay.open{display:flex}
+  .exp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:900px;margin:0 auto 10px}
+  .exp-title{font-size:20px;font-weight:bold;color:#2e7d32}
+  .exp-actions{display:flex;gap:8px;flex:0 0 auto}
+  .exp-actions button{font-size:16px;padding:11px 18px}
+  .exp-clear{background:#eceff1;color:#37474f;border:2px solid #b0bec5}
+  .exp-close{background:#ffb300;color:#4e2600;border:none;box-shadow:0 3px 0 #ff6f00}
+  .exp-close:active{transform:translateY(2px);box-shadow:0 1px 0 #ff6f00}
+  #expcv{flex:1 1 0%;height:auto;min-height:0;width:100%;max-width:900px;margin:0 auto;background:#f7fbf3;border:2px dashed #a5d6a7;border-radius:14px;touch-action:none}
+  .exp-prob{flex:0 0 auto;width:100%;max-width:900px;margin:0 auto 10px;background:#fff;border:3px solid #66bb6a;border-radius:16px;padding:10px 16px;font-size:24px;font-weight:bold;color:#263238;line-height:1.45;display:flex;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 3px 0 rgba(46,125,50,.25)}
+  .exp-prob.long{font-size:19px}
+  .exp-prob.xlong{font-size:16px}
+  .exp-prob-label{flex:0 0 auto;background:#66bb6a;color:#fff;font-size:15px;border-radius:999px;padding:3px 12px}
+  /* ===== 夜モード（色だけ落とす） ===== */
+  body.night{background:linear-gradient(180deg,#101922 0%,#1a2635 340px) #1a2635;color:#d6dee6}
+  body.night h1{color:#7fc98f}
+  body.night h2.sec{color:#d9a545}
+  body.night .sub{color:#93a7b6}
+  body.night .note{background:#24313d;border-color:#4e7d57;color:#d6dee6;box-shadow:0 2px 0 rgba(0,0,0,.4)}
+  body.night .total{background:#22303c;border-color:#8a6d1f;box-shadow:0 4px 0 rgba(0,0,0,.4)}
+  body.night .total .big{color:#d9a545}
+  body.night .bar{background:#33424f}
+  body.night .bar>div{background:#4e7d57}
+  body.night .cell{background:#232f3a;border-color:#54656f;color:#d6dee6;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+  body.night .cell .no{color:#7fc98f}
+  body.night .cell .nm{color:#e8eef2}
+  body.night .cell .st{color:#9fb2bd}
+  body.night .cell.doing{background:#2b3324;border-color:#a87c14}
+  body.night .cell.done{background:#24382c;border-color:#4e7d57}
+  body.night .cell.done::after{color:#d9a81f}
+  body.night .cell a.yt{color:#e88a88}
+  body.night .cell .score{color:#d9c98f}
+  body.night .q{background:#232f3a;box-shadow:0 4px 14px rgba(0,0,0,.45);border-top-color:#4e7d57}
+  body.night .q.answered-ok{border-top-color:#a87c14;background:#2b3324}
+  body.night .q h3{color:#c3ced6}
+  body.night .tag{background:#4e7d57}
+  body.night .prob{color:#e8eef2}
+  body.night .frac>span:first-child{border-bottom-color:#e8eef2}
+  body.night canvas{background:#1b2733;border-color:#4e7d57}
+  body.night .hint{color:#8fa3b0}
+  body.night button{background:#33424f;color:#d6dee6;border-color:#55687a}
+  body.night button.primary{background:#a8741a;color:#ffe9b8;box-shadow:0 3px 0 #7c5410}
+  body.night .ans{background:#24382c;border-color:#4e7d57;color:#d6dee6}
+  body.night .ans b{color:#e88a88}
+  body.night .arow{background:#1f2a35}
+  body.night .arow .lbl{color:#7fc98f}
+  body.night .winput,body.night .afrac input{background:#1b2733;color:#e8eef2;border-color:#5b84a8}
+  body.night .afrac .bar2{background:#e8eef2}
+  body.night button.choice{background:#232f3a;color:#d6dee6;border-color:#5b84a8}
+  body.night button.choice.sel{background:#2f6da3;border-color:#1d4e79;color:#fff}
+  body.night .mark.ok{color:#5fbf7f}
+  body.night .mark.think{color:#5fbf7f}
+  body.night .mark.ng{color:#e57373}
+  body.night .fnote{color:#9fb2bd}
+  body.night .warn{color:#ef9a9a}
+  body.night .rec{background:#232f3a;border-color:#5b84a8;box-shadow:0 4px 0 rgba(0,0,0,.4)}
+  body.night .rec h2{color:#7db3e8}
+  body.night .stars{color:#d9a81f}
+  body.night .stars .off{color:#4a5864}
+  body.night .stars span[style]{color:#d9c98f !important}
+  body.night .best{background:#a8741a;color:#ffe9b8}
+  body.night footer{color:#6d818f}
+  body.night a{color:#7db3e8}
+  body.night #watchbtn{border-color:#d96a68 !important;color:#e88a88 !important}
+  body.night .pq{background:#232f3a;color:#d6dee6}
+  body.night .calcspace{background:#1b2733;border-color:#4e7d57}
+  body.night .pansitem{background:#232f3a;color:#d6dee6}
+  body.night .mascot{filter:brightness(.8) saturate(.85)}
+  body.night .bubble{background:#24313d;border-color:#4e7d57;color:#b9dcc0;box-shadow:0 3px 0 rgba(0,0,0,.4)}
+  body.night .bubble::before{border-right-color:#4e7d57}
+  body.night .bubble::after{border-right-color:#24313d}
+  body.night .sound-btn{background:#2f6da3;box-shadow:0 3px 0 #1d4e79}
+  body.night .sound-btn:active{box-shadow:0 1px 0 #1d4e79}
+  body.night .sound-btn.on{background:#7d4a99;box-shadow:0 3px 0 #53296b}
+  body.night .sound-btn.on:active{box-shadow:0 1px 0 #53296b}
+  body.night .stamp{border-color:#d96a68;color:#e88a88;background:rgba(35,47,58,.88)}
+  body.night .stamp::before{border-color:#d96a68}
+  body.night .expand-btn{background:#2f6da3;border-color:#1d4e79;box-shadow:0 3px 0 #1d4e79}
+  body.night #expand-overlay{background:linear-gradient(180deg,#101922 0%,#1a2635 340px) #1a2635}
+  body.night .exp-title{color:#7fc98f}
+  body.night .exp-clear{background:#33424f;color:#d6dee6;border-color:#55687a}
+  body.night .exp-close{background:#a8741a;color:#ffe9b8;box-shadow:0 3px 0 #7c5410}
+  body.night .exp-close:active{box-shadow:0 1px 0 #7c5410}
+  body.night #expcv{background:#1b2733;border-color:#4e7d57}
+  body.night .exp-prob{background:#232f3a;border-color:#4e7d57;color:#e8eef2;box-shadow:0 3px 0 rgba(0,0,0,.4)}
+  body.night .exp-prob-label{background:#4e7d57}
   @media print{button{display:none} canvas{border:1px solid #999}
+    body{background:#fff !important;color:#222 !important}
     body.printmode #mapview,body.printmode #drillview{display:none!important}
     body.printmode #printview{display:block!important}
-    body.printmode .pq{box-shadow:none;border:1px solid #ccc;page-break-inside:avoid}
+    body.printmode .pq{box-shadow:none;border:1px solid #ccc;page-break-inside:avoid;background:#fff !important;color:#222 !important}
     body.printmode .calcspace{border:1px solid #999;background:#fff;height:110px}
-    body.printmode .pansitem{page-break-inside:avoid;border:1px solid #eee}
-    body.printmode .panswers-wrap{page-break-before:always}}
+    body.printmode .pansitem{page-break-inside:avoid;border:1px solid #eee;background:#fff !important;color:#222 !important}
+    body.printmode .panswers-wrap{page-break-before:always}
+    #expand-overlay{display:none !important}
+    #big-confetti{display:none !important}}
 </style>
 </head>
 <body>
+<script>try{if(JSON.parse(localStorage.getItem('wakarumade_drill_nightmode'))===true){document.body.classList.add('night');}}catch(e){}</script>
 <div id="mapview">
   <h1>ドリルブック　がんばりマップ</h1>
   <p class="sub">わかるまで勉強ノート　全教科のドリル一覧です</p>
+  <div class="mascot-row">
+    <div class="mascot" id="mmascot" aria-hidden="true"><svg viewBox="0 0 120 120" width="118" height="118">
+        <!-- 鉛筆 -->
+        <g transform="rotate(24 96 62)">
+          <rect x="88" y="30" width="15" height="52" rx="3" fill="#ffca28" stroke="#f9a825" stroke-width="2"/>
+          <polygon points="88,82 103,82 95.5,98" fill="#ffe0b2" stroke="#f9a825" stroke-width="2"/>
+          <polygon points="92.8,92 98.2,92 95.5,98" fill="#37474f"/>
+          <rect x="88" y="24" width="15" height="9" rx="3" fill="#f48fb1" stroke="#ec407a" stroke-width="1.5"/>
+        </g>
+        <!-- ノート -->
+        <rect x="14" y="18" width="66" height="86" rx="9" fill="#43a047" stroke="#2e7d32" stroke-width="3"/>
+        <rect x="23" y="26" width="49" height="70" rx="5" fill="#ffffff"/>
+        <circle cx="28" cy="36" r="3.2" fill="#a5d6a7"/>
+        <circle cx="28" cy="54" r="3.2" fill="#a5d6a7"/>
+        <circle cx="28" cy="72" r="3.2" fill="#a5d6a7"/>
+        <circle cx="28" cy="90" r="3.2" fill="#a5d6a7"/>
+        <!-- ふつうの顔 -->
+        <g class="face-normal">
+          <circle cx="44" cy="52" r="3.6" fill="#263238"/>
+          <circle cx="62" cy="52" r="3.6" fill="#263238"/>
+          <path d="M46 68 Q53 74 60 68" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="38" cy="62" r="4" fill="#ffccbc" opacity=".8"/>
+          <circle cx="68" cy="62" r="4" fill="#ffccbc" opacity=".8"/>
+        </g>
+        <!-- うれしい顔 -->
+        <g class="face-happy">
+          <path d="M39 53 Q44 46 49 53" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round"/>
+          <path d="M57 53 Q62 46 67 53" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round"/>
+          <path d="M45 65 Q53 76 61 65 Q53 70 45 65" fill="#263238"/>
+          <circle cx="38" cy="62" r="4.6" fill="#ffab91" opacity=".9"/>
+          <circle cx="68" cy="62" r="4.6" fill="#ffab91" opacity=".9"/>
+        </g>
+        <!-- はげまし顔 -->
+        <g class="face-cheer">
+          <circle cx="44" cy="52" r="3.6" fill="#263238"/>
+          <circle cx="62" cy="52" r="3.6" fill="#263238"/>
+          <path d="M47 69 Q53 65 59 69" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="38" cy="62" r="4" fill="#ffccbc" opacity=".8"/>
+          <circle cx="68" cy="62" r="4" fill="#ffccbc" opacity=".8"/>
+        </g>
+      </svg></div>
+    <div class="bubble" id="mbubble">いっしょに頑張ろう！</div>
+  </div>
+  <div class="controls">
+    <button class="night-btn" id="nightbtnM" onclick="toggleNight()">夜モードにする</button>
+    <button class="sound-btn" id="soundbtnM" onclick="toggleSound()">音を出す</button>
+  </div>
   <div class="note">ドリルをやると、その話のマスがうまっていきます。終わったマスには点数と星が出ます。途中のマスは色が変わるので、続きからやれます。マスを押すと、その話のドリルが開きます。「▶ 動画を見る」を押すと、その話の動画が見られます。</div>
   <div class="total">
     <div class="big" id="totaltext">0マス うまりました</div>
@@ -95,29 +271,73 @@
 </div>
 
 <div id="drillview" style="display:none">
-  <div class="btns" style="margin:0 0 6px"><button onclick="backToMap()">← マップにもどる</button></div>
+  <div class="btns" style="margin:0 0 6px"><button class="backbtn" onclick="backToMap()">← マップにもどる</button></div>
   <h1 id="dtitle">ドリル</h1>
   <p class="sub" id="dsub"></p>
-  <div class="btns" style="margin:0 0 10px"><a id="watchbtn" href="#" target="_blank" rel="noopener" style="font-size:14px;padding:8px 12px;border-radius:999px;border:1px solid #c23c28;color:#c23c28;text-decoration:none;font-weight:bold">▶ この回の動画を見る</a></div>
-  <div class="note">計算は、問題の下のスペースに指やペンで書き込めます（手元の紙で計算しても大丈夫です）。<br>
+  <div class="btns" style="margin:0 0 10px"><a id="watchbtn" href="#" target="_blank" rel="noopener" style="font-size:14px;padding:8px 12px;border-radius:999px;border:1px solid #c23c28;color:#c23c28;text-decoration:none;font-weight:bold">▶ この回の動画を見る</a><button class="night-btn" id="nightbtnD" onclick="toggleNight()">夜モードにする</button><button class="sound-btn" id="soundbtnD" onclick="toggleSound()">音を出す</button></div>
+  <div class="note" id="drillnote">計算は、問題の下のスペースに指やペンで書き込めます（手元の紙で計算しても大丈夫です）。<br>
   答えを入力して「答え合わせ」を押すと、その場で ○× が出ます。約分までして、帯分数にできるときは帯分数で答えましょう。<br>
   <b>途中でやめても大丈夫です。</b>入力した答えも、書き込んだ計算も、自動でこのスマホの中に残るので、次に開いたとき続きからできます。「記録する」は、途中まででも押せます（やった分だけ記録されます）。</div>
 
+  <div class="mascot-row">
+    <div class="mascot" id="mascot" aria-hidden="true"><svg viewBox="0 0 120 120" width="118" height="118">
+        <!-- 鉛筆 -->
+        <g transform="rotate(24 96 62)">
+          <rect x="88" y="30" width="15" height="52" rx="3" fill="#ffca28" stroke="#f9a825" stroke-width="2"/>
+          <polygon points="88,82 103,82 95.5,98" fill="#ffe0b2" stroke="#f9a825" stroke-width="2"/>
+          <polygon points="92.8,92 98.2,92 95.5,98" fill="#37474f"/>
+          <rect x="88" y="24" width="15" height="9" rx="3" fill="#f48fb1" stroke="#ec407a" stroke-width="1.5"/>
+        </g>
+        <!-- ノート -->
+        <rect x="14" y="18" width="66" height="86" rx="9" fill="#43a047" stroke="#2e7d32" stroke-width="3"/>
+        <rect x="23" y="26" width="49" height="70" rx="5" fill="#ffffff"/>
+        <circle cx="28" cy="36" r="3.2" fill="#a5d6a7"/>
+        <circle cx="28" cy="54" r="3.2" fill="#a5d6a7"/>
+        <circle cx="28" cy="72" r="3.2" fill="#a5d6a7"/>
+        <circle cx="28" cy="90" r="3.2" fill="#a5d6a7"/>
+        <!-- ふつうの顔 -->
+        <g class="face-normal">
+          <circle cx="44" cy="52" r="3.6" fill="#263238"/>
+          <circle cx="62" cy="52" r="3.6" fill="#263238"/>
+          <path d="M46 68 Q53 74 60 68" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="38" cy="62" r="4" fill="#ffccbc" opacity=".8"/>
+          <circle cx="68" cy="62" r="4" fill="#ffccbc" opacity=".8"/>
+        </g>
+        <!-- うれしい顔 -->
+        <g class="face-happy">
+          <path d="M39 53 Q44 46 49 53" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round"/>
+          <path d="M57 53 Q62 46 67 53" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round"/>
+          <path d="M45 65 Q53 76 61 65 Q53 70 45 65" fill="#263238"/>
+          <circle cx="38" cy="62" r="4.6" fill="#ffab91" opacity=".9"/>
+          <circle cx="68" cy="62" r="4.6" fill="#ffab91" opacity=".9"/>
+        </g>
+        <!-- はげまし顔 -->
+        <g class="face-cheer">
+          <circle cx="44" cy="52" r="3.6" fill="#263238"/>
+          <circle cx="62" cy="52" r="3.6" fill="#263238"/>
+          <path d="M47 69 Q53 65 59 69" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="38" cy="62" r="4" fill="#ffccbc" opacity=".8"/>
+          <circle cx="68" cy="62" r="4" fill="#ffccbc" opacity=".8"/>
+        </g>
+      </svg></div>
+    <div class="bubble" id="bubble">いっしょに頑張ろう！</div>
+  </div>
+
   <div class="rec" id="recbox">
-    <h2>がんばり記録</h2>
+    <h2 id="rech2">がんばり記録</h2>
     <div class="stars" id="stars"></div>
     <div class="attempt" id="attempts">まだ記録がありません。ドリルをやって「記録する」を押すと、ここに残ります。</div>
     <p class="progress" id="progress">いまの状態：まだ答え合わせをしていません</p>
     <div class="btns">
-      <button class="primary big" onclick="saveRecord()">記録する</button>
-      <button onclick="retryAll()">もう一度やる（答えを消す）</button>
-      <button onclick="showPrint()">印刷する</button>
+      <button class="primary big" id="recsave" onclick="saveRecord()">記録する</button>
+      <button id="recretry" onclick="retryAll()">もう一度やる（答えを消す）</button>
+      <button id="recprint" onclick="showPrint()">印刷する</button>
     </div>
     <p class="fnote" id="recmsg"></p>
   </div>
 
   <div id="list"></div>
-  <div class="btns"><button onclick="backToMap()">← マップにもどる</button></div>
+  <div class="btns"><button class="backbtn" onclick="backToMap()">← マップにもどる</button></div>
 </div>
 
 <div id="printview" style="display:none">
@@ -132,6 +352,19 @@
   </div>
   <div class="btns"><button onclick="backFromPrint()">← ドリルにもどる</button></div>
 </div>
+
+<div id="expand-overlay" aria-hidden="true">
+  <div class="exp-head">
+    <span class="exp-title" id="exp-title">計算スペース</span>
+    <div class="exp-actions">
+      <button class="exp-clear" onclick="clearExpand()">消す</button>
+      <button class="exp-close" onclick="closeExpand()">もどる</button>
+    </div>
+  </div>
+  <div class="exp-prob" id="exp-prob"></div>
+  <canvas id="expcv"></canvas>
+</div>
+<div id="big-confetti"></div>
 
 <script>
 // ===== マップ（全教科の一覧） =====
@@ -149,17 +382,20 @@ const SUBJECTS=[
  {name:"数学（高1）", cells:[["展開の基本","yC65NV3HC9c","hs1"],["展開の公式","xR7GZAYnFUE","hs2"],["因数分解の基本","pIc-_1ljSE8","hs3"],["因数分解","FxumgzE5GQ8","hs4"],["実数と平方根","j6YN-YsfLI8","hs5"],["1次不等式","eGqQbGUtXF0","hs6"],["集合","9_SC4wou7jw","hs7"],["命題と条件","h23m9tDDgUQ","hs8"],["逆・裏・対偶","nVTROyrY-yQ","hs9"],["二次関数のグラフと頂点","CuvncAdtLGQ","hs10"],["二次関数の最大・最小","wbhIglzc7Yw","hs11"],["二次方程式","L1-h3zRRrrY","hs12"],["判別式","wlidggI8zec","hs13"],["二次不等式","nB_8IAbVtuk","hs14"],["三角比","Irog1aaCmY8","hs15"],["三角比の値","zaTG-_GUGpE","hs16"],["三角比で長さを求める","BCEmW3TcsTU","hs17"],["90°を超える角の三角比","vd3L1DOBLUE","hs18"],["三角比の相互関係","W5f8egGANzw","hs19"],["正弦定理","1Xwq5eGb9p4","hs20"],["余弦定理","uUs_XSagtUU","hs21"],["三角形の面積","i-IeGklu17Q","hs22"],["代表値","Xw0V5TbEhro","hs23"],["四分位数と箱ひげ図","mjIkRhosBHU","hs24"],["分散と標準偏差","CcThCaLsiYU","hs25"],["散布図と相関","HaJCPZSLyT0","hs26"],["数え方","L4xVgVMLNmo","hs27"],["順列","0WSuWAbLBdY","hs28"],["組合せ","zu3H2ZtFqyo","hs29"],["確率の基本","sZsIyQJQSVM","hs30"],["反復試行の確率","4fpG_mj-_uA","hs31"],["角の二等分線と辺の比","NP5ZlKpuTjY","hs32"],["円周角と接線","Enf125uXdUo","hs33"],["素因数分解","6eAD5Nwxays","hs34"],["ユークリッドの互除法","p2ULG7aCwDc","hs35"]].map((a,i)=>C(`第${i+1}話`,a[0],a[2]||null,`https://www.youtube.com/shorts/${a[1]}`))},
  {name:"化学（高1）", cells:[["化学の入口","JY-b6Te2Vu8","chem1"],["純物質と混合物","PZvCd_DaytM","chem2"],["混合物の分け方","uVXx58wDIDU","chem3"],["元素と元素記号","jzlPhsN8imw","chem4"],["単体と化合物・同素体","PV6eWJGiuCM","chem5"],["物質の三態と熱運動","ntIvn7ph1zQ","chem6"],["原子の構造","C1EkueE4keY","chem7"],["同位体","Rsd2yxOOXdQ","chem8"],["電子配置","YeUHoB74cgk","chem9"],["周期表と周期律","FgA_GvPo2QA","chem10"],["イオン","B7MhSLfDAy0","chem11"],["イオン結合と組成式","iyN8kpmlK54","chem12"],["イオン結晶の性質","oGdwbxLp1OM","chem13"],["分子と共有結合","gh1unZpB81A","chem14"],["分子からなる物質の性質","zXHYOjQ1Sdg","chem15"],["金属結合と金属の性質","1a06GnJJ8W0","chem16"],["原子量・分子量・式量","pmAbSSvunkU","chem17"],["物質量 mol","lq_IlDkbVHQ","chem18"],["mol と質量・気体の体積","5wIVbsXoY1s","chem19"],["溶液の濃度","i7LunLRoSJI","chem20"],["化学反応式の書き方","cgy8pvwcTBw","chem21"],["化学反応式と量的関係","NKkoEzS0bFg","chem22"],["酸と塩基とは何か","32SsV6ruaow","chem23"],["酸と塩基の強さと価数","kV0DCoLmVt0","chem24"],["水素イオン濃度と pH","S3iwbOAqzAg","chem25"],["中和反応と塩","lq108OMwB94","chem26"],["中和の量的関係","s9DH8j5-v8k","chem27"],["中和滴定","NGv3MYywm2c","chem28"],["酸化と還元","zbEppInveYw","chem29"],["電子で見る酸化還元と酸化数","HdnZecwepVE","chem30"],["酸化剤と還元剤","uHOvbI63VAc","chem31"],["酸化還元反応の量的関係","-v6wge5KOY8","chem32"],["金属のイオン化傾向","bL16LB0yoAU","chem33"],["電池","kvDNsCOM6Yc","chem34"],["総まとめ","h90ziR89JhQ","chem35"]].map((a,i)=>C(`第${i+1}話`,a[0],a[2]||null,(a[1]?Y(a[1]):null)))},
 ];
+const KEYLOW={};
+SUBJECTS.forEach(sub=>{const m=/（小([1-6])）/.exec(sub.name); const low=!!(m&&+m[1]<=3); sub.cells.forEach(c=>{if(c.key)KEYLOW[c.key]=low;});});
 function drillStatus(cell){
-  if(!cell.key)return{cls:'soon',st:'これから作ります',score:''};
+  const low=!!KEYLOW[cell.key];
+  if(!cell.key)return{cls:'soon',st:low?'これから つくります':'これから作ります',score:''};
   const at=loadJSON(`wakarumade_drill_${cell.key}_attempts`)||[];
   const st=loadJSON(`wakarumade_drill_${cell.key}_state`);
   const full=at.filter(a=>a.done===10);
   if(full.length){
-    if(cell.key.indexOf('dot')===0)return{cls:'done',st:'考えた！',score:''};
+    if(cell.key.indexOf('dot')===0)return{cls:'done',st:low?'かんがえた！':'考えた！',score:''};
     const best=Math.max(...full.map(a=>a.s)); return{cls:'done',st:'できた！',score:`★ ${best}点`};
   }
-  if(at.length||(st&&st.res&&st.res.some(r=>r!==null)))return{cls:'doing',st:'やってる途中',score:''};
-  return{cls:'',st:'ドリルがあるよ',score:''};
+  if(at.length||(st&&st.res&&st.res.some(r=>r!==null)))return{cls:'doing',st:low?'やってる とちゅう':'やってる途中',score:''};
+  return{cls:'',st:low?'ドリルが あるよ':'ドリルがあるよ',score:''};
 }
 function renderMap(){
   const wrap=document.getElementById('subjects'); wrap.innerHTML='';
@@ -178,6 +414,7 @@ function renderMap(){
   });
   document.getElementById('totaltext').textContent=`${done}マス / ${total}マス うまりました`;
   document.getElementById('totalbar').style.width=(total?done/total*100:0)+'%';
+  const mb=document.getElementById('mbubble'); if(mb)mb.textContent=done>0?`${done}マス うまったよ！その調子！`:'いっしょに頑張ろう！';
 }
 function openDrill(key){
   document.getElementById('mapview').style.display='none';
@@ -2259,46 +2496,216 @@ let choiceSel=[];
 const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
 const akey=()=>`wakarumade_drill_${cur}_attempts`;
 const skey=()=>`wakarumade_drill_${cur}_state`;
+// ===== 見た目と演出（v59で追加：夜モード・音・応援キャラ・紙吹雪・学年で出し分ける文・計算スペース拡大） =====
+const MKEY='wakarumade_drill_nightmode';
+let nightMode=false; try{nightMode=JSON.parse(localStorage.getItem(MKEY))===true;}catch(e){}
+const curLow=()=>!!(typeof KEYLOW!=='undefined'&&cur&&KEYLOW[cur]);
+const TX=(std,low)=>curLow()?low:std;
+function canvasInk(){return nightMode?'#e8eef2':'#37474f';}
+function applyNight(){
+  document.body.classList.toggle('night',nightMode);
+  ['nightbtnM','nightbtnD'].forEach(id=>{const b=document.getElementById(id); if(b){b.textContent=nightMode?'通常モードに戻す':'夜モードにする'; b.classList.toggle('on',nightMode);}});
+  for(let i=0;i<curP.length;i++){const cv=document.getElementById('cv'+i); if(cv){const ctx=cv.getContext('2d'); if(ctx)ctx.strokeStyle=canvasInk();}}
+  const ecv=document.getElementById('expcv'); if(ecv){const ectx=ecv.getContext('2d'); if(ectx)ectx.strokeStyle=canvasInk();}
+}
+function toggleNight(){nightMode=!nightMode; try{localStorage.setItem(MKEY,JSON.stringify(nightMode));}catch(e){} applyNight();}
+/* ===== 音（Web Audio） ===== */
+let soundOn=false, AC=null;
+function setSoundBtns(){['soundbtnM','soundbtnD'].forEach(id=>{const b=document.getElementById(id); if(b){b.textContent=soundOn?'音を消す':'音を出す'; b.classList.toggle('on',soundOn);}});}
+function toggleSound(){soundOn=!soundOn; setSoundBtns(); if(soundOn){ensureAC(); playTone(660,.09,'sine',.12);}}
+function ensureAC(){if(!AC){const Ctx=window.AudioContext||window.webkitAudioContext; if(Ctx)AC=new Ctx();} if(AC&&AC.state==='suspended')AC.resume();}
+function playTone(freq,dur,type,vol,when){
+  if(!soundOn||!AC)return;
+  const t=AC.currentTime+(when||0);
+  const o=AC.createOscillator(), g=AC.createGain();
+  o.type=type||'sine'; o.frequency.setValueAtTime(freq,t);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol||.15,t+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+dur+0.05);
+}
+function playCorrect(){if(!soundOn)return; ensureAC(); playTone(523.25,.14,'sine',.16,0); playTone(659.25,.14,'sine',.16,.09); playTone(783.99,.22,'sine',.16,.18);}
+function playWrong(){if(!soundOn)return; ensureAC(); playTone(233.08,.18,'triangle',.12,0); playTone(196.00,.26,'triangle',.12,.12);}
+function playFanfare(){if(!soundOn)return; ensureAC(); [523.25,659.25,783.99,1046.5].forEach((f,i)=>playTone(f,.22,'sine',.16,i*.11));}
+/* ===== 応援キャラ ===== */
+const CHEERS=['やったね！その調子！','すごい！できたね！','ピンポーン！正解！','いいね！そのまま進もう！'];
+const CHEERS_LOW=['やったね！そのちょうし！','すごい！できたね！','ピンポーン！せいかい！','いいね！そのまま すすもう！'];
+let cheerIdx=0;
+function setBubble(t){const b=document.getElementById('bubble'); if(b)b.textContent=t;}
+function mascotFace(kind){
+  const m=document.getElementById('mascot'); if(!m)return;
+  m.classList.remove('happy','cheer','jump');
+  if(kind){m.classList.add(kind); void m.offsetWidth; m.classList.add('jump');}
+}
+/* ===== 紙吹雪とスタンプ ===== */
+const CONF_COLORS=['#ef5350','#ffb300','#42a5f5','#66bb6a','#ab47bc','#ff7043','#26c6da'];
+const CONF_COLORS_NIGHT=['#c05a58','#c78f2e','#5b84a8','#5d8a63','#8668a3','#c07a52','#4f9db0'];
+function launchConfetti(layer,n,big){
+  if(!layer)return;
+  const cols=nightMode?CONF_COLORS_NIGHT:CONF_COLORS;
+  for(let k=0;k<n;k++){
+    const s=document.createElement('span');
+    s.className='confetti';
+    s.style.left=(Math.random()*100)+'%';
+    s.style.background=cols[k%cols.length];
+    const sz=big?10+Math.random()*8:7+Math.random()*7;
+    s.style.width=sz+'px'; s.style.height=(sz*1.4)+'px';
+    s.style.animationDuration=(0.9+Math.random()*0.9)+'s';
+    s.style.animationDelay=(Math.random()*0.25)+'s';
+    if(big)s.style.top=(-20-Math.random()*60)+'px';
+    layer.appendChild(s);
+    setTimeout(()=>s.remove(),2600);
+  }
+}
+let allCeleb=false;
+function react(i,ok,was){
+  const card=document.getElementById('q'+i), stamp=document.getElementById('stamp'+i);
+  if(ok){
+    if(stamp)stamp.classList.add('show');
+    if(card)card.classList.add('answered-ok');
+    if(!was){
+      if(card)launchConfetti(card.querySelector('.confetti-layer'),26,false);
+      mascotFace('happy');
+      setBubble((curLow()?CHEERS_LOW:CHEERS)[cheerIdx++%CHEERS.length]);
+      playCorrect();
+    }
+  }else{
+    if(stamp)stamp.classList.remove('show');
+    if(card)card.classList.remove('answered-ok');
+    mascotFace('cheer');
+    setBubble(TX('大丈夫。計算スペースで、もう一度やってみよう','だいじょうぶ。けいさんスペースで、もういちど やってみよう'));
+    playWrong();
+  }
+}
+function reactView(){
+  mascotFace('cheer');
+  setBubble(TX('考えを選んだね。その気持ちを大切にしよう','かんがえを えらんだね。そのきもちを たいせつに しよう'));
+  playCorrect();
+}
+function checkAllDone(){
+  if(!cur||!curP.length)return;
+  const D=DRILLS[cur];
+  const allOk=(D&&D.moral)?results.every(r=>r!==null):results.every(r=>r===true);
+  if(allOk&&!allCeleb){
+    allCeleb=true;
+    launchConfetti(document.getElementById('big-confetti'),70,true);
+    mascotFace('happy');
+    setBubble((D&&D.moral)?TX('全部の問題に答えたね！おつかれさま','ぜんぶの もんだいに こたえたね！おつかれさま'):TX('全部正解！おめでとう！','ぜんぶ せいかい！おめでとう！'));
+    playFanfare();
+  }
+  if(!allOk)allCeleb=false;
+}
+/* ===== 学年で出し分ける画面の文（ドリル画面の固定部分） ===== */
+function applyGradeTexts(){
+  const low=curLow();
+  const note=document.getElementById('drillnote');
+  if(note)note.innerHTML=low
+    ?'けいさんは、もんだいの下のスペースに、ゆびやペンでかきこめます（手もとの紙でけいさんしても大丈夫です）。<br>こたえを入れて「こたえあわせ」をおすと、その場で ○× が出ます。やくぶんまでして、たいぶんすうにできるときは、たいぶんすうでこたえましょう。<br><b>とちゅうでやめても大丈夫です。</b>入れたこたえも、かきこんだけいさんも、じどうでこのスマホの中にのこるので、次に開いたとき、つづきからできます。「きろくする」は、とちゅうまででもおせます（やった分だけきろくされます）。'
+    :'計算は、問題の下のスペースに指やペンで書き込めます（手元の紙で計算しても大丈夫です）。<br>答えを入力して「答え合わせ」を押すと、その場で ○× が出ます。約分までして、帯分数にできるときは帯分数で答えましょう。<br><b>途中でやめても大丈夫です。</b>入力した答えも、書き込んだ計算も、自動でこのスマホの中に残るので、次に開いたとき続きからできます。「記録する」は、途中まででも押せます（やった分だけ記録されます）。';
+  const h=document.getElementById('rech2'); if(h)h.textContent=low?'がんばりの きろく':'がんばり記録';
+  const s=document.getElementById('recsave'); if(s)s.textContent=low?'きろくする':'記録する';
+  const r=document.getElementById('recretry'); if(r)r.textContent=low?'もういちど やる（こたえを けす）':'もう一度やる（答えを消す）';
+  const pr=document.getElementById('recprint'); if(pr)pr.textContent=low?'いんさつする':'印刷する';
+  const wb=document.getElementById('watchbtn'); if(wb)wb.textContent=low?'▶ このかいの どうがを みる':'▶ この回の動画を見る';
+  document.querySelectorAll('.backbtn').forEach(b=>{b.textContent=low?'← マップに もどる':'← マップにもどる';});
+  setBubble(low?'いっしょに がんばろう！':'いっしょに頑張ろう！');
+}
+/* ===== 計算スペースを広げる ===== */
+let expIdx=-1, expCtx=null, expDrawing=false, expLast=null;
+function setupExpandCanvas(){
+  const cv=document.getElementById('expcv'); if(!cv)return;
+  const ctx=cv.getContext('2d'); if(!ctx)return;
+  expCtx=ctx;
+  const pos=e=>{const b=cv.getBoundingClientRect(); const t=e.touches?e.touches[0]:e; return [t.clientX-b.left,t.clientY-b.top];};
+  cv.addEventListener('pointerdown',e=>{expDrawing=true; expLast=pos(e); e.preventDefault();});
+  cv.addEventListener('pointermove',e=>{if(!expDrawing)return; const p2=pos(e); ctx.beginPath(); ctx.moveTo(expLast[0],expLast[1]); ctx.lineTo(p2[0],p2[1]); ctx.stroke(); expLast=p2; e.preventDefault();});
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>cv.addEventListener(ev,()=>{expDrawing=false;}));
+}
+function openExpand(i){
+  expIdx=i;
+  const D=DRILLS[cur];
+  const ov=document.getElementById('expand-overlay');
+  document.getElementById('exp-title').textContent=TX(`問題（${i+1}）の${D&&D.moral?'考える':'計算'}スペース`,`もんだい（${i+1}）の スペース`);
+  const band=document.getElementById('exp-prob');
+  band.innerHTML=`<span class="exp-prob-label">${TX(`問題（${i+1}）`,`もんだい（${i+1}）`)}</span><span>${curP[i].prob}</span>`;
+  const plain=curP[i].prob.replace(/<[^>]*>/g,'');
+  band.classList.toggle('long',plain.length>18&&plain.length<=30);
+  band.classList.toggle('xlong',plain.length>30);
+  ov.classList.add('open'); ov.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+  const cv=document.getElementById('expcv');
+  const scale=window.devicePixelRatio||1;
+  const w=cv.clientWidth||320, h=cv.clientHeight||400;
+  cv.width=w*scale; cv.height=h*scale;
+  const ctx=expCtx||cv.getContext('2d'); expCtx=ctx;
+  if(!ctx)return;
+  ctx.setTransform(scale,0,0,scale,0,0);
+  ctx.lineWidth=2.5; ctx.lineCap='round'; ctx.strokeStyle=canvasInk();
+  ctx.clearRect(0,0,w,h);
+  const small=document.getElementById('cv'+i);
+  if(small&&small.width&&small.height)ctx.drawImage(small,0,0,small.width,small.height,0,0,w,h);
+}
+function closeExpand(){
+  if(expIdx>=0){
+    const small=document.getElementById('cv'+expIdx);
+    const sctx=small&&small.getContext('2d');
+    const big=document.getElementById('expcv');
+    if(small&&sctx&&big&&big.width&&big.height){
+      sctx.clearRect(0,0,small.width,small.height);
+      sctx.drawImage(big,0,0,big.width,big.height,0,0,small.clientWidth||small.width,130);
+    }
+    saveState();
+  }
+  const ov=document.getElementById('expand-overlay');
+  ov.classList.remove('open'); ov.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';
+  expIdx=-1;
+}
+function clearExpand(){const cv=document.getElementById('expcv'); if(expCtx&&cv)expCtx.clearRect(0,0,cv.width,cv.height);}
 function ansRow(p,i){
-  const btn=`<button class="primary" onclick="check(${i})">答え合わせ</button><span class="mark" id="mark${i}"></span>`;
-  if(p.type==='view')return `<span class="lbl">考え</span><span class="choices">${p.opts.map((o,j)=>`<button class="choice" id="ch${i}_${j}" onclick="pickChoice(${i},${j})">${o}</button>`).join('')}</span><button class="primary" onclick="check(${i})">考えを決める</button><span class="mark" id="mark${i}"></span>`;
-  if(p.type==='choice')return `<span class="lbl">答え</span><span class="choices">${p.opts.map((o,j)=>`<button class="choice" id="ch${i}_${j}" onclick="pickChoice(${i},${j})">${o}</button>`).join('')}</span>${btn}`;
-  if(p.type==='dec')return `<span class="lbl">答え</span><input class="winput" id="w${i}" type="text" inputmode="decimal" placeholder="小数" style="width:88px">${btn}`;
-  if(p.type==='int')return `<span class="lbl">答え</span><input class="winput" id="w${i}" type="text" inputmode="numeric" placeholder="数">${btn}`;
-  if(p.type==='pair')return `<span class="lbl">答え</span><input class="winput" id="pa${i}" type="text" inputmode="numeric" placeholder="前"><span style="font-size:22px;font-weight:bold">：</span><input class="winput" id="pb${i}" type="text" inputmode="numeric" placeholder="後ろ">${btn}`;
-  return `<span class="lbl">答え</span><input class="winput" id="w${i}" type="text" inputmode="numeric" placeholder="整数"><span>と</span><span class="afrac"><input class="n" id="n${i}" type="text" inputmode="numeric" placeholder="上"><span class="bar2"></span><input class="d" id="d${i}" type="text" inputmode="numeric" placeholder="下"></span>${btn}`;
+  const btn=`<button class="primary" onclick="check(${i})">${TX('答え合わせ','こたえあわせ')}</button><span class="mark" id="mark${i}"></span>`;
+  if(p.type==='view')return `<span class="lbl">${TX('考え','かんがえ')}</span><span class="choices">${p.opts.map((o,j)=>`<button class="choice" id="ch${i}_${j}" onclick="pickChoice(${i},${j})">${o}</button>`).join('')}</span><button class="primary" onclick="check(${i})">${TX('考えを決める','かんがえを きめる')}</button><span class="mark" id="mark${i}"></span>`;
+  if(p.type==='choice')return `<span class="lbl">${TX('答え','こたえ')}</span><span class="choices">${p.opts.map((o,j)=>`<button class="choice" id="ch${i}_${j}" onclick="pickChoice(${i},${j})">${o}</button>`).join('')}</span>${btn}`;
+  if(p.type==='dec')return `<span class="lbl">${TX('答え','こたえ')}</span><input class="winput" id="w${i}" type="text" inputmode="decimal" placeholder="${TX('小数','しょうすう')}" style="width:88px">${btn}`;
+  if(p.type==='int')return `<span class="lbl">${TX('答え','こたえ')}</span><input class="winput" id="w${i}" type="text" inputmode="numeric" placeholder="数">${btn}`;
+  if(p.type==='pair')return `<span class="lbl">${TX('答え','こたえ')}</span><input class="winput" id="pa${i}" type="text" inputmode="numeric" placeholder="${TX('前','まえ')}"><span style="font-size:22px;font-weight:bold">：</span><input class="winput" id="pb${i}" type="text" inputmode="numeric" placeholder="${TX('後ろ','うしろ')}">${btn}`;
+  return `<span class="lbl">${TX('答え','こたえ')}</span><input class="winput" id="w${i}" type="text" inputmode="numeric" placeholder="${TX('整数','せいすう')}"><span>と</span><span class="afrac"><input class="n" id="n${i}" type="text" inputmode="numeric" placeholder="${TX('上','うえ')}"><span class="bar2"></span><input class="d" id="d${i}" type="text" inputmode="numeric" placeholder="${TX('下','した')}"></span>${btn}`;
 }
 function buildDrill(key){
   cur=key; const D=DRILLS[key]; curP=D.problems;
+  allCeleb=false;
   results=new Array(curP.length).fill(null);
   choiceSel=new Array(curP.length).fill(null);
   document.getElementById('dtitle').textContent=D.title;
   document.getElementById('dsub').textContent=D.sub;
   const wb=document.getElementById('watchbtn'); if(wb){wb.href=D.yt||'#'; wb.style.display=D.yt?'':'none';}
   document.getElementById('recmsg').textContent='';
+  applyGradeTexts();
   const savedState=loadJSON(skey())||null;
   const list=document.getElementById('list'); list.innerHTML='';
   curP.forEach((p,i)=>{
     const d=document.createElement('div'); d.className='q';
-    d.innerHTML=`<span class="tag">${p.sec}</span><h3>（${i+1}）</h3><div class="prob">${p.prob}</div>
-    <canvas id="cv${i}"></canvas><p class="hint">${D.moral?'ここに考えを書けます。指やペンで書いてください。':'ここに計算を書けます。指やペンで書いてください。'}</p>
+    d.id='q'+i;
+    d.innerHTML=`<div class="confetti-layer"></div><div class="stamp" id="stamp${i}">よく<br>できました</div><span class="tag">${p.sec}</span><h3>（${i+1}）</h3><div class="prob">${p.prob}</div>
+    <canvas id="cv${i}"></canvas><p class="hint">${D.moral?TX('ここに考えを書けます。指やペンで書いてください。','ここに かんがえを かけます。ゆびや ペンで かいてください。'):TX('ここに計算を書けます。指やペンで書いてください。','ここに けいさんを かけます。ゆびや ペンで かいてください。')}</p>
     <div class="btns">
-      <button onclick="clearCv(${i})">書き直す（消す）</button>
-      <button onclick="saveCv(${i})">書いたものを保存</button>
+      <button onclick="clearCv(${i})">${TX('書き直す（消す）','かきなおす（けす）')}</button>
+      <button class="expand-btn" onclick="openExpand(${i})">${TX('広げる','ひろげる')}</button>
+      <button onclick="saveCv(${i})">${TX('書いたものを保存','かいたものを ほぞん')}</button>
     </div>
     <div class="arow">
       ${ansRow(p,i)}
     </div>
     <p class="fnote" id="fnote${i}"></p>
     <div class="btns">
-      <button onclick="document.getElementById('ans${i}').style.display='block'">答えの見方をみる</button>
+      <button onclick="document.getElementById('ans${i}').style.display='block'">${TX('答えの見方をみる','こたえの みかたを みる')}</button>
     </div>
     <div class="ans" id="ans${i}">${p.ans}</div>`;
     list.appendChild(d);
     const cv=document.getElementById('cv'+i);
     const scale=window.devicePixelRatio||1;
     cv.width=cv.clientWidth*scale; cv.height=130*scale;
-    const ctx=cv.getContext('2d'); ctx.scale(scale,scale); ctx.lineWidth=2.5; ctx.lineCap='round'; ctx.strokeStyle='#222';
+    const ctx=cv.getContext('2d'); ctx.scale(scale,scale); ctx.lineWidth=2.5; ctx.lineCap='round'; ctx.strokeStyle=canvasInk();
     if(savedState&&savedState.cv&&savedState.cv[i]){
       const img=new Image();
       img.onload=()=>{ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.drawImage(img,0,0); ctx.restore(); ctx.setTransform(scale,0,0,scale,0,0);};
@@ -2325,6 +2732,7 @@ function buildDrill(key){
         const mk=document.getElementById('mark'+i);
         mk.textContent=savedState.mark[i];
         mk.className='mark '+(savedState.mark[i]==='○'?'ok':savedState.mark[i]==='考えた'?'think':'ng');
+        if(savedState.mark[i]==='○'){const stp=document.getElementById('stamp'+i); if(stp)stp.classList.add('show'); const qd=document.getElementById('q'+i); if(qd)qd.classList.add('answered-ok');}
       }
       if(savedState.fn){const fn=document.getElementById('fnote'+i); fn.innerHTML=savedState.fn[i]||''; fn.className=savedState.fnc?savedState.fnc[i]:'fnote';}
     });
@@ -2370,85 +2778,102 @@ function paintChoice(i){
 function pickChoice(i,j){choiceSel[i]=j; paintChoice(i); saveState();}
 function checkChoice(i){
   const p=curP[i], mark=document.getElementById('mark'+i), fn=document.getElementById('fnote'+i);
-  if(choiceSel[i]===null||choiceSel[i]===undefined){fn.className='warn'; fn.textContent='答えがまだ選ばれていません。4つの中から1つ選んでください。'; saveState(); return;}
+  if(choiceSel[i]===null||choiceSel[i]===undefined){fn.className='warn'; fn.textContent=TX('答えがまだ選ばれていません。4つの中から1つ選んでください。','こたえが まだ えらばれて いません。4つの中から 1つ えらんでください。'); saveState(); return;}
   const ok=choiceSel[i]===p.exp;
+  const was=results[i]===true;
   results[i]=ok;
   mark.textContent=ok?'○':'×'; mark.className='mark '+(ok?'ok':'ng');
   fn.className='fnote';
-  fn.textContent=ok?'そのとおり、正解です。':'ちがうみたいです。「答えの見方」で、わけを確かめてみましょう。';
+  fn.textContent=ok?TX('そのとおり、正解です。','そのとおり、せいかいです。'):TX('ちがうみたいです。「答えの見方」で、わけを確かめてみましょう。','ちがうみたいです。「こたえの見かた」で、わけを たしかめてみましょう。');
+  react(i,ok,was);
   updateProgress();
+  checkAllDone();
   saveState();
 }
 function checkView(i){
   const p=curP[i], mark=document.getElementById('mark'+i), fn=document.getElementById('fnote'+i);
-  if(choiceSel[i]===null||choiceSel[i]===undefined){fn.className='warn'; fn.textContent='まだ選ばれていません。いちばん近いと思うものを、1つ選んでください。'; saveState(); return;}
+  if(choiceSel[i]===null||choiceSel[i]===undefined){fn.className='warn'; fn.textContent=TX('まだ選ばれていません。いちばん近いと思うものを、1つ選んでください。','まだ えらばれて いません。いちばん ちかいと 思うものを、1つ えらんでください。'); saveState(); return;}
   results[i]=true;
   mark.textContent='考えた'; mark.className='mark think';
   fn.className='fnote';
-  fn.textContent='考えを選びました。見方に、正解・不正解はありません。';
+  fn.textContent=TX('考えを選びました。見方に、正解・不正解はありません。','かんがえを えらびました。見かたに、せいかい・ふせいかいは ありません。');
+  reactView();
   updateProgress();
+  checkAllDone();
   saveState();
 }
 function decNum(id){const v=document.getElementById(id).value.trim(); if(v==='')return null; const n=Number(v); return Number.isFinite(n)&&n>=0?n:NaN;}
 function checkDec(i){
   const p=curP[i], mark=document.getElementById('mark'+i), fn=document.getElementById('fnote'+i);
   const v=decNum('w'+i);
-  if(Number.isNaN(v)){fn.className='warn'; fn.textContent='答えは0以上の数で入力してください（小数も使えます）。'; saveState(); return;}
-  if(v===null){fn.className='warn'; fn.textContent='答えがまだ入力されていません。'; saveState(); return;}
+  if(Number.isNaN(v)){fn.className='warn'; fn.textContent=TX('答えは0以上の数で入力してください（小数も使えます）。','こたえは 0いじょうの 数で 入れてください（しょうすうも つかえます）。'); saveState(); return;}
+  if(v===null){fn.className='warn'; fn.textContent=TX('答えがまだ入力されていません。','こたえが まだ 入って いません。'); saveState(); return;}
   const ok=Math.abs(v-p.exp)<0.001;
+  const was=results[i]===true;
   results[i]=ok;
   mark.textContent=ok?'○':'×'; mark.className='mark '+(ok?'ok':'ng');
   fn.className='fnote';
-  fn.textContent=ok?'そのとおり、正解です。':'ちがうみたいです。計算スペースで、もう一度やってみましょう。「答えの見方」で順番も確かめられます。';
+  fn.textContent=ok?TX('そのとおり、正解です。','そのとおり、せいかいです。'):TX('ちがうみたいです。計算スペースで、もう一度やってみましょう。「答えの見方」で順番も確かめられます。','ちがうみたいです。けいさんスペースで、もういちど やってみましょう。「こたえの見かた」で じゅんばんも たしかめられます。');
+  react(i,ok,was);
   updateProgress();
+  checkAllDone();
   saveState();
 }
 function checkInt(i){
   const p=curP[i], mark=document.getElementById('mark'+i), fn=document.getElementById('fnote'+i);
   const v=num('w'+i);
-  if(Number.isNaN(v)){fn.className='warn'; fn.textContent='答えは0以上の整数で入力してください。'; saveState(); return;}
-  if(v===null){fn.className='warn'; fn.textContent='答えがまだ入力されていません。'; saveState(); return;}
+  if(Number.isNaN(v)){fn.className='warn'; fn.textContent=TX('答えは0以上の整数で入力してください。','こたえは 0いじょうの せいすうで 入れてください。'); saveState(); return;}
+  if(v===null){fn.className='warn'; fn.textContent=TX('答えがまだ入力されていません。','こたえが まだ 入って いません。'); saveState(); return;}
   const ok=v===p.exp;
+  const was=results[i]===true;
   results[i]=ok;
   mark.textContent=ok?'○':'×'; mark.className='mark '+(ok?'ok':'ng');
   fn.className='fnote';
-  fn.textContent=ok?'そのとおり、正解です。':'ちがうみたいです。計算スペースで、もう一度やってみましょう。「答えの見方」で順番も確かめられます。';
+  fn.textContent=ok?TX('そのとおり、正解です。','そのとおり、せいかいです。'):TX('ちがうみたいです。計算スペースで、もう一度やってみましょう。「答えの見方」で順番も確かめられます。','ちがうみたいです。けいさんスペースで、もういちど やってみましょう。「こたえの見かた」で じゅんばんも たしかめられます。');
+  react(i,ok,was);
   updateProgress();
+  checkAllDone();
   saveState();
 }
 function checkPair(i){
   const p=curP[i], mark=document.getElementById('mark'+i), fn=document.getElementById('fnote'+i);
   const a=num('pa'+i), b=num('pb'+i);
-  if(Number.isNaN(a)||Number.isNaN(b)){fn.className='warn'; fn.textContent='答えは0以上の整数で入力してください。'; saveState(); return;}
-  if(a===null||b===null){fn.className='warn'; fn.textContent='答えがまだ入力されていません。前と後ろの両方を入力してください。'; saveState(); return;}
+  if(Number.isNaN(a)||Number.isNaN(b)){fn.className='warn'; fn.textContent=TX('答えは0以上の整数で入力してください。','こたえは 0いじょうの せいすうで 入れてください。'); saveState(); return;}
+  if(a===null||b===null){fn.className='warn'; fn.textContent=TX('答えがまだ入力されていません。前と後ろの両方を入力してください。','こたえが まだ 入って いません。前と 後ろの 両方を 入れてください。'); saveState(); return;}
   const ok=a===p.exp[0]&&b===p.exp[1];
+  const was=results[i]===true;
   results[i]=ok;
   mark.textContent=ok?'○':'×'; mark.className='mark '+(ok?'ok':'ng');
   fn.className='fnote';
-  fn.textContent=ok?'そのとおり、正解です。':'ちがうみたいです。計算スペースで、もう一度やってみましょう。「答えの見方」で順番も確かめられます。';
+  fn.textContent=ok?TX('そのとおり、正解です。','そのとおり、せいかいです。'):TX('ちがうみたいです。計算スペースで、もう一度やってみましょう。「答えの見方」で順番も確かめられます。','ちがうみたいです。けいさんスペースで、もういちど やってみましょう。「こたえの見かた」で じゅんばんも たしかめられます。');
+  react(i,ok,was);
   updateProgress();
+  checkAllDone();
   saveState();
 }
 function checkFrac(i){
   const p=curP[i], mark=document.getElementById('mark'+i), fn=document.getElementById('fnote'+i);
   const w=num('w'+i), n=num('n'+i), dd=num('d'+i);
-  if([w,n,dd].some(x=>Number.isNaN(x))){fn.className='warn'; fn.textContent='答えは0以上の整数で入力してください。'; saveState(); return;}
-  if(w===null&&n===null){fn.className='warn'; fn.textContent='答えがまだ入力されていません。'; saveState(); return;}
+  if([w,n,dd].some(x=>Number.isNaN(x))){fn.className='warn'; fn.textContent=TX('答えは0以上の整数で入力してください。','こたえは 0いじょうの せいすうで 入れてください。'); saveState(); return;}
+  if(w===null&&n===null){fn.className='warn'; fn.textContent=TX('答えがまだ入力されていません。','こたえが まだ 入って いません。'); saveState(); return;}
   const den=(n===null||n===0)?1:(dd===null?NaN:dd);
-  if(Number.isNaN(den)||den<=0){fn.className='warn'; fn.textContent='下の数（分母）を入力してください。'; saveState(); return;}
+  if(Number.isNaN(den)||den<=0){fn.className='warn'; fn.textContent=TX('下の数（分母）を入力してください。','下の数（ぶんぼ）を 入れてください。'); saveState(); return;}
   const val=(w||0)*den+(n||0);
   const ok=val*p.exp[1]===p.exp[0]*den;
+  const was=results[i]===true;
   results[i]=ok;
   mark.textContent=ok?'○':'×'; mark.className='mark '+(ok?'ok':'ng');
   if(ok){
     const g=gcd(val,den);
-    if(g>1){fn.className='fnote'; fn.innerHTML=`そのとおり、正解です。約分すると <b>${p.disp}</b> になります。`;}
-    else if((w||0)===0&&val>den&&den!==1){fn.className='fnote'; fn.innerHTML=`そのとおり、正解です。帯分数だと <b>${p.disp}</b> だよ。`;}
-    else{fn.className='fnote'; fn.textContent='そのとおり、正解です。';}
+    if(g>1){fn.className='fnote'; fn.innerHTML=TX(`そのとおり、正解です。約分すると <b>${p.disp}</b> になります。`,`そのとおり、せいかいです。やくぶんすると <b>${p.disp}</b> になります。`);}
+    else if((w||0)===0&&val>den&&den!==1){fn.className='fnote'; fn.innerHTML=TX(`そのとおり、正解です。帯分数だと <b>${p.disp}</b> だよ。`,`そのとおり、せいかいです。たいぶんすうだと <b>${p.disp}</b> だよ。`);}
+    else{fn.className='fnote'; fn.textContent=TX('そのとおり、正解です。','そのとおり、せいかいです。');}
   }else{
-    fn.className='fnote'; fn.textContent='ちがうみたいです。計算スペースで、もう一度やってみましょう。「答えの見方」で順番も確かめられます。';
+    fn.className='fnote'; fn.textContent=TX('ちがうみたいです。計算スペースで、もう一度やってみましょう。「答えの見方」で順番も確かめられます。','ちがうみたいです。けいさんスペースで、もういちど やってみましょう。「こたえの見かた」で じゅんばんも たしかめられます。');
   }
+  react(i,ok,was);
   updateProgress();
+  checkAllDone();
   saveState();
 }
 function updateProgress(){
@@ -2456,28 +2881,28 @@ function updateProgress(){
   const D=DRILLS[cur];
   if(D&&D.moral){
     const cok=curP.filter((p,i)=>p.type!=='view'&&results[i]===true).length;
-    document.getElementById('progress').textContent=done===0?'いまの状態：まだ答えていません':`いまの状態：${done}問に答えました（お話の確認の問題の正解は ${cok}問）`;
+    document.getElementById('progress').textContent=done===0?TX('いまの状態：まだ答えていません','いまの じょうたい：まだ こたえて いません'):TX(`いまの状態：${done}問に答えました（お話の確認の問題の正解は ${cok}問）`,`いまの じょうたい：${done}問に こたえました（お話の かくにんの もんだいの せいかいは ${cok}問）`);
     return;
   }
-  document.getElementById('progress').textContent=done===0?'いまの状態：まだ答え合わせをしていません':`いまの状態：${done}問 答え合わせずみ、正解は ${okc}問（${okc*10}点ぶん）`;
+  document.getElementById('progress').textContent=done===0?TX('いまの状態：まだ答え合わせをしていません','いまの じょうたい：まだ こたえあわせを していません'):TX(`いまの状態：${done}問 答え合わせずみ、正解は ${okc}問（${okc*10}点ぶん）`,`いまの じょうたい：${done}問 こたえあわせずみ、せいかいは ${okc}問（${okc*10}点ぶん）`);
 }
 function loadAttempts(){return loadJSON(akey())||[]}
 function renderRecords(){
   const at=loadAttempts(), box=document.getElementById('attempts'), st=document.getElementById('stars');
-  if(!at.length){box.textContent='まだ記録がありません。ドリルをやって「記録する」を押すと、ここに残ります。'; st.innerHTML=''; return;}
+  if(!at.length){box.textContent=TX('まだ記録がありません。ドリルをやって「記録する」を押すと、ここに残ります。','まだ きろくが ありません。ドリルをやって「きろくする」を おすと、ここに のこります。'); st.innerHTML=''; return;}
   if(DRILLS[cur]&&DRILLS[cur].moral){
-    st.innerHTML=`<span style="font-size:14px;color:#1e7a46">考えた記録が ${at.length}回 あります</span>`;
-    box.innerHTML=at.map((a,i)=>`${i+1}回目　${a.d}　<b>${a.done}問に答えました</b>（お話の確認の正解は ${a.ok}問）`).join('<br>');
+    st.innerHTML=`<span style="font-size:14px;color:#1e7a46">${TX(`考えた記録が ${at.length}回 あります`,`かんがえた きろくが ${at.length}回 あります`)}</span>`;
+    box.innerHTML=at.map((a,i)=>TX(`${i+1}回目　${a.d}　<b>${a.done}問に答えました</b>（お話の確認の正解は ${a.ok}問）`,`${i+1}回目　${a.d}　<b>${a.done}問に こたえました</b>（お話の かくにんの せいかいは ${a.ok}問）`)).join('<br>');
     return;
   }
   const best=Math.max(...at.map(a=>a.s));
-  st.innerHTML=[1,2,3,4,5].map(k=>`<span class="${best>=k*20?'':'off'}">★</span>`).join('')+` <span style="font-size:14px;color:#8a6d00">いちばん良い点数：${best}点</span>`;
-  box.innerHTML=at.map((a,i)=>`${i+1}回目　${a.d}　<b>${a.s}点</b>（${a.done}問やって正解${a.ok}問）${a.s===best&&a.done===curP.length?'<span class="best">いちばん良い点数</span>':''}`).join('<br>');
+  st.innerHTML=[1,2,3,4,5].map(k=>`<span class="${best>=k*20?'':'off'}">★</span>`).join('')+` <span style="font-size:14px;color:#8a6d00">${TX('いちばん良い点数','いちばん よい てんすう')}：${best}点</span>`;
+  box.innerHTML=at.map((a,i)=>`${i+1}回目　${a.d}　<b>${a.s}点</b>${TX(`（${a.done}問やって正解${a.ok}問）`,`（${a.done}問やって せいかい${a.ok}問）`)}${a.s===best&&a.done===curP.length?`<span class="best">${TX('いちばん良い点数','いちばん よい てんすう')}</span>`:''}`).join('<br>');
 }
 function saveRecord(){
   const msg=document.getElementById('recmsg');
   const done=results.filter(r=>r!==null).length, okc=results.filter(r=>r===true).length;
-  if(done===0){msg.className='warn'; msg.textContent='まだ答え合わせをしていません。1問でも答え合わせをすると、途中まででも記録できます。'; return;}
+  if(done===0){msg.className='warn'; msg.textContent=TX('まだ答え合わせをしていません。1問でも答え合わせをすると、途中まででも記録できます。','まだ こたえあわせを していません。1問でも こたえあわせを すると、とちゅうまででも きろくできます。'); return;}
   const now=new Date(); const dstr=`${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日`;
   const at=loadAttempts();
   if(DRILLS[cur]&&DRILLS[cur].moral){
@@ -2486,8 +2911,10 @@ function saveRecord(){
     storeJSON(akey(),at);
     renderRecords();
     msg.className='fnote';
-    msg.textContent=done<curP.length?`記録しました。${done}問ぶん記録しました。残りは次に開いたとき続きからできます。`:`記録しました。全部の問題に答えました。マップにもどると、「考えた！」の印が付きます。`;
-    document.getElementById('recbox').scrollIntoView({behavior:'smooth'});
+    msg.textContent=done<curP.length?TX(`記録しました。${done}問ぶん記録しました。残りは次に開いたとき続きからできます。`,`きろくしました。${done}問ぶん きろくしました。のこりは 次に 開いたとき つづきから できます。`):TX('記録しました。全部の問題に答えました。マップにもどると、「考えた！」の印が付きます。','きろくしました。ぜんぶの もんだいに こたえました。マップに もどると、「かんがえた！」の しるしが つきます。');
+    setBubble(TX('記録したよ。頑張りが見えるね！','きろくしたよ。がんばりが 見えるね！'));
+  mascotFace('happy');
+  document.getElementById('recbox').scrollIntoView({behavior:'smooth'});
     return;
   }
   const score=okc*10;
@@ -2497,12 +2924,15 @@ function saveRecord(){
   storeJSON(akey(),at);
   renderRecords();
   msg.className='fnote';
-  if(done<curP.length){msg.textContent=`記録しました。${done}問ぶん、正解${okc}問で ${score}点です。残りは次に開いたとき続きからできます。`;}
-  else if(prevBest!==null&&score>prevBest){msg.textContent=`記録しました。${score}点。前のいちばん良い点数（${prevBest}点）より上がりました！`;}
-  else{msg.textContent=`記録しました。${score}点です。マップにもどると、マスがうまります。`;}
+  if(done<curP.length){msg.textContent=TX(`記録しました。${done}問ぶん、正解${okc}問で ${score}点です。残りは次に開いたとき続きからできます。`,`きろくしました。${done}問ぶん、せいかい${okc}問で ${score}点です。のこりは 次に 開いたとき つづきから できます。`);}
+  else if(prevBest!==null&&score>prevBest){msg.textContent=TX(`記録しました。${score}点。前のいちばん良い点数（${prevBest}点）より上がりました！`,`きろくしました。${score}点。前の いちばん よい てんすう（${prevBest}点）より 上がりました！`);}
+  else{msg.textContent=TX(`記録しました。${score}点です。マップにもどると、マスがうまります。`,`きろくしました。${score}点です。マップに もどると、マスが うまります。`);}
+  setBubble(TX('記録したよ。頑張りが見えるね！','きろくしたよ。がんばりが 見えるね！'));
+  mascotFace('happy');
   document.getElementById('recbox').scrollIntoView({behavior:'smooth'});
 }
 function retryAll(){
+  allCeleb=false;
   results.fill(null);
   choiceSel=new Array(curP.length).fill(null);
   curP.forEach((p,i)=>{
@@ -2510,6 +2940,8 @@ function retryAll(){
     document.getElementById('mark'+i).textContent='';
     document.getElementById('fnote'+i).textContent='';
     document.getElementById('ans'+i).style.display='none';
+    const stp=document.getElementById('stamp'+i); if(stp)stp.classList.remove('show');
+    const qd=document.getElementById('q'+i); if(qd)qd.classList.remove('answered-ok');
   });
   curP.forEach((p,i)=>paintChoice(i));
   document.getElementById('recmsg').textContent='';
@@ -2535,6 +2967,8 @@ function backFromPrint(){
   document.getElementById('drillview').style.display='block';
   window.scrollTo(0,0);
 }
+setupExpandCanvas();
+applyNight();
 </script>
 <script>
 // URLの ?drill=キー （または #キー）で、その話のドリルを直接開く
