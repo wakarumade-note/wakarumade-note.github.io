@@ -373,7 +373,7 @@ function storeJSON(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}
 const C=(no,nm,key,yt)=>({no,nm,key:key||null,yt:yt||null});
 const Y=id=>`https://youtu.be/${id}`;
 const SUBJECTS=[
- {name:"算数（小3）", cells:[["かけ算① 10のかけ算と交換のきまり","3H-NQetfUe4","math3-1"],["かけ算② 0のかけ算とかけ算のきまり","v4kGhBhGrbI","math3-2"],["たし算とひき算の筆算 3けたの計算","gNoK3Cu9oGM","math3-3"],["時こくと時間 秒と時間の計算","","math3-4"],["わり算① 等分除と包含除","","math3-5"],["わり算② 九九で答えを求める・0と1のわり算","","math3-6"]].map((a,i)=>C(`第${i+1}話`,a[0],a[2]||null,(a[1]?Y(a[1]):null)))},
+ {name:"算数（小3）", cells:[["かけ算① 10のかけ算と交換のきまり","3H-NQetfUe4","math3-1"],["かけ算② 0のかけ算とかけ算のきまり","v4kGhBhGrbI","math3-2"],["たし算とひき算の筆算 3けたの計算","gNoK3Cu9oGM","math3-3"],["時こくと時間 秒と時間の計算","ZcOdnW-LlsM","math3-4"],["わり算① 等分除と包含除","TRlmAX_tHzY","math3-5"],["わり算② 九九で答えを求める・0と1のわり算","zqgI08myCVA","math3-6"]].map((a,i)=>C(`第${i+1}話`,a[0],a[2]||null,(a[1]?Y(a[1]):null)))},
  {name:"算数（小5）", cells:[["小数のわり算①","zaXCBnjm7xo","ep1"],["小数のわり算②","EjlKT0ShqM0","ep2"],["小数のかけ算","tLdjS5fWmfk","ep3"],["分数と小数","YACmoe0fsk8","ep4"],["約分","iZuKNkoHw7w","ep5"],["通分","hjbhEQ22KFY","ep6"],["分数のたし算・ひき算①","UMAQ21B5B04","ep7"],["分数のたし算・ひき算②","gGwDB1Mv4uk","ep8"],["平均","8y84Tlcjpww","ep9"],["単位量あたりの大きさ","V9ZzsMGesho","ep10"],["速さ","Ssp-T1Z8-0U","ep11"],["割合①","Rr5cXOZOsTU","ep12"],["割合②","dCV1K05CV_M","ep13"],["帯グラフと円グラフ","5xiCPq-3lw0","ep14"],["整数と小数","fD-IjM_osCU","ep15"],["体積","9wKPv036Nqw","ep16"],["合同な図形","i7wWM2HbPwo","ep17"],["図形の角","4mBSN_0uc1k","ep18"],["四角形と三角形の面積①","UTJgtCq9Np4","ep19"],["四角形と三角形の面積②","mYnwmkS69gw","ep20"],["正多角形と円周","o8hHJVV2rRc","ep21"],["角柱と円柱","l1sHhVz225Q","ep22"],["比例","VfbTyWgPMeQ","ep23"],["分数と整数","ili7MT6cLzk","ep24"]].map((a,i)=>C(`第${i+1}回`,a[0],a[2]||null,Y(a[1])))},
  {name:"算数（小6）", cells:[["対称な図形","rCp_vif-SSA","ep25"],["文字と式","xN4ADJQIvhI","ep26"],["分数のかけ算","ZMXFKi_kb_w","ep27"],["分数のわり算","yTEy0Yc2O8E","ep28"],["分数の計算のまとめ","gaXMimakUB0","ep29"],["円の面積","Ijl-fx7Ftgc","ep30"],["角柱と円柱の体積","XPyWSl_yHIw","ep31"],["拡大図と縮図","oq080WnvwIE","ep32"],["比例と反比例","jpR8SOQT9QM","ep33"],["比①","MoSffOOWUyM","ep34"],["比②","i_sKh3-q0oo","ep35"],["並べ方と組み合わせ方","H8vFtsZlUeo","ep36"],["データの調べ方","EvU7lOb7ITI","ep37"],["およその面積と体積","DrMRP38L52Q","ep38"],["6年のまとめ","aXIKLV0p8Zg","ep39"]].map((a,i)=>C(`第${i+1}回`,a[0],a[2]||null,Y(a[1])))},
  {name:"理科（小5）", cells:[["天気の変化①","2MfjPyE9pj0","sci5-1"],["天気の変化②","4VUVph-rqIk","sci5-2"],["植物の発芽と成長①","hHofHGv3Gjk","sci5-3"],["植物の発芽と成長②","NgYYUcecDo0","sci5-4"],["植物の発芽と成長③","7mJA4DGLTR0","sci5-5"],["メダカのたんじょう①","5ML0iB9Fjsk","sci5-6"],["メダカのたんじょう②","aAJU8J7PECw","sci5-7"],["花から実へ①","bTDHbUk6EkM","sci5-8"],["花から実へ②","hyXXNUwggKY","sci5-9"],["流れる水の働きと土地の変化①","gv4dYSkSMI0","sci5-10"],["流れる水の働きと土地の変化②","Han0IqHCRA8","sci5-11"],["流れる水の働きと土地の変化③","jjOZhb_d3Yw","sci5-12"],["物の溶け方①","OTP-IM6aDQA","sci5-13"],["物の溶け方②","N0kblCZEPW8","sci5-14"],["物の溶け方③","o9qEQWIUSzg","sci5-15"],["振り子の運動①","EWnxI3VijvI","sci5-16"],["振り子の運動②","lwl6LiNRQcg","sci5-17"],["電流がつくる磁力①","8O91PUYdg48","sci5-18"],["電流がつくる磁力②","NVC3kaManSw","sci5-19"],["電流がつくる磁力③","BZ-rh5vt5Gk","sci5-20"]].map((a,i)=>C(`第${i+1}話`,a[0],a[2]||null,(a[1]?Y(a[1]):null)))},
@@ -5554,7 +5554,7 @@ phys35:{yt:"https://youtu.be/I11gjDP7l-I",title:"総まとめ 運動からエネ
  {sec:"応用問題", type:"int", prob:`599 ＋ 401 ＝`, exp:1000, ans:`<b>答え　1000</b><br>① 一の位：9 ＋ 1 ＝ 10、0を書いて1くり上げます<br>② 十の位：9 ＋ 0 ＋ 1 ＝ 10、0を書いて1くり上げます<br>③ 百の位：5 ＋ 4 ＋ 1 ＝ 10です`},
  {sec:"応用問題", type:"int", prob:`1000 － 637 ＝`, exp:363, ans:`<b>答え　363</b><br>① 一の位：10 － 7 ＝ 3です<br>② 十の位：9 － 3 ＝ 6です<br>③ 百の位：9 － 6 ＝ 3です`},
 ]},
-"math3-4":{yt:"",title:"時こくと時間 秒と時間の計算 ドリル（自動答え合わせ版）", sub:"わかるまで勉強ノート　小3算数 第4話「時こくと時間 秒と時間の計算」", problems:[
+"math3-4":{yt:"https://youtu.be/ZcOdnW-LlsM",title:"時こくと時間 秒と時間の計算 ドリル（自動答え合わせ版）", sub:"わかるまで勉強ノート　小3算数 第4話「時こくと時間 秒と時間の計算」", problems:[
  {sec:"基本問題（動画の問題）", type:"int", prob:`1分は、何秒ですか`, exp:60, ans:`<b>答え　60</b><br>① 秒針が1周すると1分たちます<br>② 1分 ＝ 60秒です`},
  {sec:"基本問題（動画の問題）", type:"int", prob:`1時間は、何分ですか`, exp:60, ans:`<b>答え　60</b><br>① 長い針が1周すると1時間たちます<br>② 1時間 ＝ 60分です`},
  {sec:"基本問題", type:"int", prob:`2分は、何秒ですか`, exp:120, ans:`<b>答え　120</b><br>① 1分 ＝ 60秒です<br>② 60 ＋ 60 ＝ 120秒です`},
@@ -5566,7 +5566,7 @@ phys35:{yt:"https://youtu.be/I11gjDP7l-I",title:"総まとめ 運動からエネ
  {sec:"応用問題", type:"int", prob:`午後2時40分から午後3時10分までは、何分ですか`, exp:30, ans:`<b>答え　30</b><br>① 2時40分から3時までは20分です<br>② 3時から3時10分までは10分です<br>③ 20 ＋ 10 ＝ 30分です`},
  {sec:"応用問題", type:"choice", prob:`正しいのは、どれですか`, opts:["1分 ＝ 60秒", "1分 ＝ 100秒", "1時間 ＝ 100分", "1時間 ＝ 60秒"], exp:0, ans:`<b>答え　1分 ＝ 60秒</b><br>① 1分 ＝ 60秒です<br>② 1時間 ＝ 60分です`},
 ]},
-"math3-5":{yt:"",title:"わり算① 等分除と包含除 ドリル（自動答え合わせ版）", sub:"わかるまで勉強ノート　小3算数 第5話「わり算① 等分除と包含除」", problems:[
+"math3-5":{yt:"https://youtu.be/TRlmAX_tHzY",title:"わり算① 等分除と包含除 ドリル（自動答え合わせ版）", sub:"わかるまで勉強ノート　小3算数 第5話「わり算① 等分除と包含除」", problems:[
  {sec:"基本問題（動画の問題）", type:"int", prob:`12このあめを3人で同じ数ずつ分けると、1人分は何こですか`, exp:4, ans:`<b>答え　4</b><br>① 12 ÷ 3 で計算します<br>② 12 ÷ 3 ＝ 4こです`},
  {sec:"基本問題（動画の問題）", type:"int", prob:`12このあめを1人に3こずつ分けると、何人に分けられますか`, exp:4, ans:`<b>答え　4</b><br>① 12 ÷ 3 で計算します<br>② 12 ÷ 3 ＝ 4人です`},
  {sec:"基本問題（動画の問題）", type:"int", prob:`15このクッキーを5人で同じ数ずつ分けると、1人分は何こですか`, exp:3, ans:`<b>答え　3</b><br>① 15 ÷ 5 で計算します<br>② 15 ÷ 5 ＝ 3こです`},
@@ -5578,7 +5578,7 @@ phys35:{yt:"https://youtu.be/I11gjDP7l-I",title:"総まとめ 運動からエネ
  {sec:"応用問題", type:"int", prob:`21このあめを1人に7こずつ分けると、何人に分けられますか`, exp:3, ans:`<b>答え　3</b><br>① 21 ÷ 7 で計算します<br>② 21 ÷ 7 ＝ 3人です`},
  {sec:"応用問題", type:"choice", prob:`12こを3人で同じ数ずつ分ける式は、どれですか`, opts:["12 ÷ 3", "12 × 3", "12 － 3", "3 ÷ 12"], exp:0, ans:`<b>答え　12 ÷ 3</b><br>① 同じ数ずつ分けるのは、わり算です<br>② 12 ÷ 3 ＝ 4こです`},
 ]},
-"math3-6":{yt:"",title:"わり算② 九九で答えを求める・0と1のわり算 ドリル（自動答え合わせ版）", sub:"わかるまで勉強ノート　小3算数 第6話「わり算② 九九で答えを求める・0と1のわり算」", problems:[
+"math3-6":{yt:"https://youtu.be/zqgI08myCVA",title:"わり算② 九九で答えを求める・0と1のわり算 ドリル（自動答え合わせ版）", sub:"わかるまで勉強ノート　小3算数 第6話「わり算② 九九で答えを求める・0と1のわり算」", problems:[
  {sec:"基本問題（動画の問題）", type:"int", prob:`24 ÷ 4 ＝`, exp:6, ans:`<b>答え　6</b><br>① 4 × □ ＝ 24 になる数を考えます<br>② 4 × 6 ＝ 24 なので、答えは6です`},
  {sec:"基本問題（動画の問題）", type:"int", prob:`36 ÷ 6 ＝`, exp:6, ans:`<b>答え　6</b><br>① 6 × □ ＝ 36 になる数を考えます<br>② 6 × 6 ＝ 36 なので、答えは6です`},
  {sec:"基本問題", type:"int", prob:`18 ÷ 3 ＝`, exp:6, ans:`<b>答え　6</b><br>① 3の段で、3 × 6 ＝ 18です<br>② だから答えは6です`},
